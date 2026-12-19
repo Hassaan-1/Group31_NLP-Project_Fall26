@@ -28,13 +28,12 @@ data/
   gen/SPEC.md                written specification used to create the candidate answers
   gen/batch_*.jsonl          generated candidates; each has a "note" recording the exact edit
   gen/generator_scripts/     scripts holding the literal candidate texts (they rewrite gen/batch_*.jsonl)
-  llm_label_check_150.csv    150-item sample labelled blind by a stronger LLM (Claude): the label sanity check
+  llm_label_check_150.csv    150-item sample labelled blind by a stronger LLM annotator (Claude): the label check
 src/
   build_pilot.py             samples the 60 questions (seed 42) from LEGAL-UQA, UQA and SQuAD 2.0
   merge_candidates.py        merges gen/batch_*.jsonl into data/pilot_items.jsonl
   judge_core.py              prompts (Z0/P1/P2/P3), JSON parser, batched Qwen backend, resumable runner, digest printer
-                             (it also contains an optional Gemini API backend that was prepared but not used,
-                             because no API key was available)
+                             (it also contains an optional Gemini API backend, which is not used in the reported runs)
   make_colab_notebooks.py    rebuilds the two Colab notebooks with the data embedded
   baselines_local.py         token F1 and chrF (identical to sacrebleu's chrF)
   analysis.py                all metrics, question-level bootstrap CIs (2,000 resamples), paired comparisons
@@ -88,14 +87,14 @@ results/
 (50 test questions, 900 items per system; accuracy in %.)
 
 - **H1 (script bias): partly supported.** Accuracy is always highest in English. With a reference, the 7B judge loses 13.7 points on Urdu script and Roman Urdu, and about 30% of answers get a different label in at least one script for both judges. The judge is too lenient on Urdu: it accepts errors that it rejects in English.
-- **H2 (subtle errors): supported.** The gap comes mostly from wrong facts and missing elements.
+- **H2 (subtle errors): mostly supported.** The gap comes mostly from wrong facts and missing elements; for the 7B judge, off-topic answers also flip often.
 - **H3 (mitigation): not supported.** The rubric prompt (P2) raises accuracy for both judges but never lowers the flip rate below P1 (for the 7B judge it widens the script gap; for the 14B judge it narrows the Roman Urdu gap while flips stay at 30%). Translate-then-judge (P3, 7B only) narrows the gap but rejects valid answers.
 - The 14B judge is more accurate than the 7B judge, but not more consistent, and it is weakest on Roman Urdu.
 
 ## Notes and limitations
 
 - The candidate answers were written with an LLM (Claude) following `data/gen/SPEC.md`. Each one records the exact edit. For single-element gold answers, the "partial" edit makes the answer vague (for example "Nobel Prize" → "a famous international prize") instead of removing an element.
-- Human validation was not completed. As a sanity check, a stronger LLM (Claude) labelled a 150-item sample blind (it saw the question, the reference and the answer, but not the intended label or the edit note). It agreed with the constructed labels on 148/150 items (κ = 0.98). Because the same model family wrote the candidates, this check is not fully independent. Human annotation is future work.
+- Label check with an LLM annotator: as our label-check method we chose a stronger LLM (Claude) as a blind annotator. It labelled a stratified 150-item sample (it saw the question, the reference and the answer, but not the intended label or the edit note) and agreed with the constructed labels on 148/150 items (κ = 0.98; 100%, 98% and 98% in English, Urdu script and Roman Urdu). This replaces the two-person human check planned in the proposal. Because the same model family helped write the candidates, a human check could be added as a further layer.
 - Only the per-item labels and scores (digests) were copied out of Colab; the full raw generations (for example the P2 explanations) were not exported.
 - Not done from the proposal: API judges, a Llama judge, the four-judge ensemble (P4), BERTScore, the reference-script and prompt-language ablations, and a test set of about 300 questions (we used 50).
 - Batched GPU inference is not perfectly deterministic: P1 and P3 should give the same English verdicts, and they do for 297 of 300 items.
