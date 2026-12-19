@@ -1,0 +1,9 @@
+# Installed inside the Colab notebooks (GPU judge + baselines)
+torch
+transformers>=4.45
+accelerate
+bitsandbytes
+sacrebleu
+sentence-transformers
+# Dataset construction (src/build_pilot.py)
+datasets
