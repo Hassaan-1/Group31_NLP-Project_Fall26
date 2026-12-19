@@ -34,4 +34,4 @@ JSON Lines, one object per (question, variant) — 7 lines per question, in the 
 {"qid": "legal_166", "variant": "correct", "gold_label": "correct", "en": "...", "ur": "...", "rom": "...", "note": "what was changed (empty for correct/paraphrase/padded)"}
 ```
 
-`note` (English, short) documents the edit, e.g. `"removed condition: 'by use of force'"`, `"1808 -> 1812"`. It is used for human validation and error analysis, never shown to the judge.
+`note` (English, short) documents the edit, e.g. `"removed condition: 'by use of force'"`, `"1808 -> 1812"`. It is used for the label check and error analysis, never shown to the judge.
