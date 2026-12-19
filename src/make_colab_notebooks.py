@@ -17,7 +17,7 @@ def nb(cells, gpu):
     md={"kernelspec":{"name":"python3","display_name":"Python 3"},"language_info":{"name":"python"}}
     if gpu: md.update({"accelerator":"GPU","colab":{"gpuType":"T4","provenance":[]}})
     return {"nbformat":4,"nbformat_minor":0,"metadata":md,"cells":[cell("markdown" if c[0]=="md" else "code",c[1]) for c in cells]}
-qwen=[('md','# Group 31 - Qwen judges (GPU): Qwen2.5-7B-Instruct and Qwen2.5-14B-Instruct\nRuns Z0, P1, P2, P3 and the padded (verbosity) items on the 50 test questions. Each condition prints a compact digest as soon as it finishes. Results: `/content/res_qwen.jsonl`.'),
+qwen=[('md','# Group 31 - Qwen judges (GPU): Qwen2.5-7B-Instruct and Qwen2.5-14B-Instruct\nRuns Z0, P1, P2, P3 and the padded (verbosity) items for the 7B judge, and Z0, P1 and P2 for the 14B judge, on the 50 test questions. Each condition prints a compact digest as soon as it finishes. Results: `/content/res_qwen.jsonl`.'),
  ('code','!pip -q install -U bitsandbytes\n!nvidia-smi --query-gpu=name,memory.total --format=csv'),
  ('code',data_cell),('code',core),
  ('code','TEST = [it for it in ITEMS if it["split"]=="test" and it["variant"]!="padded"]\nPAD  = [it for it in ITEMS if it["split"]=="test" and it["variant"]=="padded"]\nOUT = "/content/res_qwen.jsonl"\nprint(len(TEST), len(PAD))'),
