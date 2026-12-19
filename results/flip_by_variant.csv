@@ -1,0 +1,8 @@
+partial,wrong_fact,extra_claim,paraphrase,off_topic,correct,judge,cond,total
+29,27,20,6,4,4,qwen2.5-14b,P1,90
+14,24,18,15,15,4,qwen2.5-14b,P2,90
+29,32,27,29,12,29,qwen2.5-14b,Z0,158
+20,34,6,7,23,3,qwen2.5-7b,P1,93
+44,39,32,22,25,9,qwen2.5-7b,P2,171
+35,28,39,35,9,33,qwen2.5-7b,P3,179
+24,20,18,20,18,18,qwen2.5-7b,Z0,118

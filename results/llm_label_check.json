@@ -1,0 +1,12 @@
+{
+ "n": 150,
+ "agree": 148,
+ "agreement": 0.9866666666666667,
+ "cohen_kappa": 0.98,
+ "by_script": {
+  "en": 1.0,
+  "rom": 0.9795918367346939,
+  "ur": 0.98
+ },
+ "labeller": "Claude (Anthropic), blind to intended label and edit note"
+}
