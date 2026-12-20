@@ -7,7 +7,7 @@ Repository: https://github.com/Hassaan-1/Group31_NLP-Project_Fall26
 
 ## What this project does
 
-We test whether an LLM judge gives a different verdict to the **same answer** when it is written in **English**, **Urdu script** or **Roman Urdu**. Every candidate answer is made from the gold answer with a known edit, so its correct label is known by construction. Only the script of the answer changes between the three versions; the question and the reference answer are always given in English.
+We test whether an LLM judge gives a different verdict to the **same answer** when it is written in **English**, **Urdu script** or **Roman Urdu**. Every candidate answer is made from the gold answer with a known edit, so its correct label is known by construction. The three versions carry the same content (Urdu script and Roman Urdu differ only in the alphabet; English also differs in language); the question and the reference answer are always given in English.
 
 | Condition | What the judge sees |
 |---|---|
