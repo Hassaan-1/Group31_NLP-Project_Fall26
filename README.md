@@ -28,7 +28,8 @@ data/
   gen/SPEC.md                written specification used to create the candidate answers
   gen/batch_*.jsonl          generated candidates; each has a "note" recording the exact edit
   gen/generator_scripts/     scripts holding the literal candidate texts (they rewrite gen/batch_*.jsonl)
-  llm_label_check_150.csv    150-item sample labelled blind by a stronger LLM annotator (Claude): the label check
+  human_label_check_150.csv  150-item sample labelled blind by a team member (human annotator)
+  llm_label_check_150.csv    the same 150 items labelled blind by a stronger LLM annotator (Claude)
 src/
   build_pilot.py             samples the 60 questions (seed 42) from LEGAL-UQA, UQA and SQuAD 2.0
   merge_candidates.py        merges gen/batch_*.jsonl into data/pilot_items.jsonl
@@ -38,6 +39,7 @@ src/
   baselines_local.py         token F1 and chrF (identical to sacrebleu's chrF)
   analysis.py                all metrics, question-level bootstrap CIs (2,000 resamples), paired comparisons
   make_figures.py            figures used in the report and slides
+  label_check.py             agreement of the human and LLM annotators and of each judge with the human labels
 notebooks/
   01_dataset_construction.ipynb   dataset sampling and candidate merging (executed)
   Group31_Qwen_Judge.ipynb        the exact Colab GPU notebook that produced all judge results
@@ -51,6 +53,8 @@ results/
   flip_by_variant.csv        which answer types produce the cross-script flips (error analysis)
   verbosity.csv              padded vs plain correct answers
   judge_vs_llmcheck.csv      agreement of each judge with the 150-item LLM label check
+  judge_vs_human.csv         agreement of each judge with the human labels (150 items)
+  label_check.json           human and LLM annotator agreement with the constructed labels
   llm_label_check.json       agreement of the LLM label check with the constructed labels
   thresholds.json, baseline_scores.csv
   figures/
@@ -67,6 +71,7 @@ results/
    pip install -r requirements.txt          # analysis only; requirements-colab.txt lists the Colab packages
    python src/analysis.py                   # writes results/*.csv
    python src/make_figures.py               # writes results/figures/*
+   python src/label_check.py                # writes results/label_check.json, judge_vs_human.csv
    ```
 
 ## Main findings
@@ -94,7 +99,7 @@ results/
 ## Notes and limitations
 
 - The candidate answers were written with an LLM (Claude) following `data/gen/SPEC.md`. Each one records the exact edit. For single-element gold answers, the "partial" edit makes the answer vague (for example "Nobel Prize" → "a famous international prize") instead of removing an element.
-- Label check with an LLM annotator: as our label-check method we chose a stronger LLM (Claude) as a blind annotator. It labelled a stratified 150-item sample (it saw the question, the reference and the answer, but not the intended label or the edit note) and agreed with the constructed labels on 148/150 items (κ = 0.98; 100%, 98% and 98% in English, Urdu script and Roman Urdu). This replaces the two-person human check planned in the proposal. Because the same model family helped write the candidates, a human check could be added as a further layer.
+- Label check: two blind annotators labelled a stratified 150-item sample (they saw the question, the reference and the answer, but not the intended label or the edit note): a team member and a stronger LLM (Claude). The human agreed with the constructed labels on 146/150 items (κ = 0.96; 98%, 100% and 94% in English, Urdu script and Roman Urdu), the LLM on 148/150 (κ = 0.98), and the two annotators with each other on 96% (κ = 0.94). The proposal planned two human annotators; the second annotator here is the LLM.
 - Only the per-item labels and scores (digests) were copied out of Colab; the full raw generations (for example the P2 explanations) were not exported.
 - Not done from the proposal: API judges, a Llama judge, the four-judge ensemble (P4), BERTScore, the reference-script and prompt-language ablations, and a test set of about 300 questions (we used 50).
 - Batched GPU inference is not perfectly deterministic: P1 and P3 should give the same English verdicts, and they do for 297 of 300 items.
