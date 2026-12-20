@@ -1,0 +1,20 @@
+{
+ "n": 150,
+ "human_vs_constructed": {
+  "agree": 0.9733,
+  "kappa": 0.96
+ },
+ "llm_vs_constructed": {
+  "agree": 0.9867,
+  "kappa": 0.98
+ },
+ "human_vs_llm": {
+  "agree": 0.96,
+  "kappa": 0.94
+ },
+ "human_vs_constructed_by_script": {
+  "en": 0.9804,
+  "rom": 0.9388,
+  "ur": 1.0
+ }
+}
